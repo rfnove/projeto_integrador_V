@@ -17,13 +17,13 @@ const DEMO_MERCADO = "visao_de_mercado_v2.html";
 
 // Tempo total (min) e metas por quadro (em segundos; a soma deve dar TEMPO_TOTAL × 60).
 const TEMPO_TOTAL = 20;
-const METAS_QUADRO = { 1: 30, 2: 110, 3: 170, 4: 110, 5: 240, 6: 40, 7: 40, 8: 40, 9: 40, 10: 90, 11: 290 };
+const METAS_QUADRO = { 1: 30, 2: 110, 3: 170, 4: 110, 5: 240, 6: 40, 7: 40, 8: 40, 9: 40, 10: 90, 11: 270, 12: 20 };
 console.assert(Object.values(METAS_QUADRO).reduce((a,b)=>a+b,0) === TEMPO_TOTAL*60, "METAS_QUADRO deve somar TEMPO_TOTAL × 60 s");
 
-// Integrantes (somente nomes) — quadro 11.
+// Integrantes (somente nomes) — quadro 12.
 const INTEGRANTES = [
   "Bruno Pereira", "Cauan Santos", "Gabriela Menacho",
-  "Jadilson Cardoso", "Pedro Álvaro", "Renato Fausto", "Nathan Lima"
+  "Jadilson Cardoso", "Pedro Álvaro", "Renato Fausto"
 ];
 
 // Roteiro da demonstração por dashboard (aparece no quadro 11, na ordem de ORDEM_DEMO).
@@ -62,7 +62,8 @@ const NOTAS = [
   /* 9  Espaço */ "[S] Espaço: duas leituras, sempre Santander ao lado do mercado total. Os números são a posição de T4/2025. → Primeiro, por segmento.",
   /* 10 Esp seg */ "[S] Motocicletas são 25,3% das cotas do mercado, mas só 2,3% da carteira do Santander. A fatia do banco no segmento é 0,3% (9.123 cotas), contra 3,15% no total. Pesados e Máquinas repete o padrão: 7,2% do mercado, 3,2% da carteira. → E por região?",
   /* 11 Esp reg */ "[S] O Santander concentra 55,9% da carteira no Sudeste, que é 38,6% do mercado. Nordeste (22,8% do mercado, 14,3% da carteira) e Sul (19,8% e 14,1%) estão abaixo do peso. No Rio, a menor penetração entre os estados grandes (2,9 cotas por 100 habitantes, contra 6,0 no Brasil), o Santander tem sua maior fatia: 6,0%. → Diagnóstico feito. Mudamos de assunto.",
-  /* 9  T */ "[T] Tarefa. Diagnóstico feito; novo tópico: os potenciais. Repare que a cor muda de vermelho para ciano. O diagnóstico para no estado, porque a base de consórcio do Banco Central não tem município. Nossa tarefa foi levar a resposta para os 5.570 municípios, só com dados públicos. → Como fizemos: primeiro, o que é o IPM.",
+  /* 12 Quadro 5 inteiro */ "[T] Diagnóstico feito; novo tópico: os potenciais. Repare que a cor muda de vermelho para ciano. → Primeiro, a tarefa.",
+  /* 13 T */ "[T] Tarefa. O diagnóstico para no estado, porque a base de consórcio do Banco Central não tem município. Nossa tarefa foi levar a resposta para os 5.570 municípios, só com dados públicos. → Como fizemos: primeiro, o que é o IPM.",
   /* 10 O que é */ "[A] Ação. O IPM, Índice de Potencial de Mercado, dá a cada um dos 5.570 municípios uma nota de 0 a 100, separada para Veículos Leves, Pesados/Agro e Imóveis; quanto mais alta, maior o potencial relativo de demanda. Cada índice tem 3 pilares: sociodemografia (em Pesados/Agro, economia local, com produção agropecuária), frota de veículos e crédito bancário. Os pesos mudam por produto: Leves, frota 45%, sociodemografia 35% e crédito 20%; Pesados/Agro, crédito 40%, frota 35% e economia local 25%; Imóveis, sociodemografia e crédito 40% cada e frota 20%. O objetivo é priorizar praças por dado, produto a produto. → Como esse índice foi construído?",
   /* 11 Construção */ "[A] Como foi construído. Partimos só de dados públicos: Banco Central (ESTBAN) para crédito, IBGE (Censo 2022, SIDRA e Censo Agropecuário) e SENATRAN para a frota, com nota calculada para 5.570 de 5.570 municípios. Cada índice reúne de 9 a 12 variáveis, agrupadas nos três pilares; nos municípios sem agência bancária, cerca de 48% do país, o crédito vale zero, e não 'sem dado'. No tratamento, limitamos os extremos nos percentis 1 e 99 (95 no crédito), para que um município fora da curva não distorça a escala dos outros, e puxamos as cidades pequenas em direção à média, porque indicadores por habitante de cidades minúsculas são instáveis: uma cidade de cerca de 3 mil habitantes tem uns 82% do score do pilar vindo da média nacional. Depois, tudo vai para a mesma régua de 0 a 100, entra na média ponderada com os pesos de cada produto e é dividido em 5 faixas por quintil. Como validação, onde a economia é maior a frota também é: Serviços × Automóveis deu correlação de 0,887, Indústria × Automóveis 0,828 e Agropecuária × caminhões, tratores e reboques 0,491; usamos log porque municípios gigantes distorciam a conta, e correlação não é causalidade. → Construído o índice, como ler essa nota?",
   /* 12 Interpretar */ "[A] Como interpretar. A nota é relativa: compara municípios entre si; São Paulo tem 82,3 em Leves, a maior do país, e isso não é 82% de nada. Os 5.570 municípios são divididos em 5 faixas por quintil, de Muito baixo a Muito alto, com cerca de 1.114 em cada. Use a nota nacional para priorizar entre quaisquer praças do Brasil e o percentil regional para escolher dentro de uma região já definida; na régua nacional, 92% dos municípios do Norte e 91% do Nordeste caem nas duas faixas mais baixas em Leves, contra 11% no Sul e 12% no Sudeste. O índice mede potencial, não intenção de compra, concorrência local nem capacidade da rede, e há um limite conhecido: Brasília e Osasco têm crédito inflado por sedes bancárias e ficam marcadas. → Agora, os rankings: quem lidera em cada produto e onde estão no mapa.",
@@ -74,9 +75,10 @@ const NOTAS = [
   /* 17 c1 */ "[R] Praças multiproduto: tomamos o Top 200 de cada índice, 3,6% dos municípios, e vimos quem aparece nos três ao mesmo tempo. São 39 municípios, e só 6 são capitais. Por região: 17 no Sul, 12 no Sudeste, 9 no Centro-Oeste, 1 no Norte e nenhum no Nordeste. Maiores médias das três notas: Brasília (71,0, com crédito inflado por sede bancária), Cascavel (69,0), Goiânia (66,5), Ribeirão Preto (66,0) e Maringá (65,5). É uma lista curta para a área comercial testar primeiro. → E quantas praças dá para atacar?",
   /* 18 c2 */ "[R] Quantas praças: o Top 100 de cada produto. Em Leves, 16 são capitais; em Pesados/Agro, só 3; em Imóveis, 15. O resto é interior. Sudeste e Sul concentram 85 do Top 100 de Leves e 89 do de Imóveis; em Pesados/Agro, o Centro-Oeste lidera com 46. Juntando os três Top 100, são 197 municípios, 3,5% do país, em 21 UFs: uma lista de trabalho viável. → Agora, o painel funcionando.",
   /* 18 Q6 */ "[R] A resolução da história: tudo isso já está num painel pronto para o Santander usar. → O que ele entrega.",
-  /* 19 ganhos */ "[R] O painel compara os 5.570 municípios no Brasil e dentro da região, prioriza praças por produto, mostra a fonte e a limitação de cada número no botão '?', exporta a tabela em CSV e abre em qualquer computador, sem internet. Ele não promete vendas: aponta onde está o potencial. → Vamos ver funcionando.",
-  /* 20 demo */ "[R] Primeiro o IPM (cerca de 3:45): trocar Veículos Leves por Pesados/Agro e comparar o Top 10; mudar a base de comparação para Regional; selecionar um município. Depois a Visão de Mercado (cerca de 2:30): filtrar uma UF e ver a penetração no mapa; mostrar os cards do Santander e dos concorrentes; abrir a evasão por segmento, que no painel é do mercado total (o comparativo com o Santander está no diagnóstico). Se a demo falhar, use o Plano B. → Para fechar.",
-  /* 21 fecho */ "[R] Limites: o índice mede potencial, não venda; Brasília e Osasco têm crédito inflado por sedes bancárias; dados públicos têm defasagem natural de atualização. Próximos passos do PI V: comparar potencial com realizado quando houver dado interno, refinar os indicadores com a área de negócio e avaliar modelos preditivos conforme a qualidade dos dados. O mercado cresceu 34% e o Santander 17%: agora sabemos onde crescer. Obrigado."
+  /* 20 resp */ "[R] Respondendo às três perguntas. Perde: Automóveis, 65,7% da carteira, com cotas −0,7% enquanto o mercado cresceu 26%; a participação caiu de 6,3% para 5,0%. Ganha: Imóveis, +105,9% contra +94,2% do mercado, participação de 3,7% para 4,0%, mas com evasão maior que a do mercado. Espaço: 197 praças no Top 100 dos três produtos, 39 que servem aos três, e Motos, Nordeste e Sul abaixo do peso na carteira. → Vamos ver o painel funcionando.",
+  /* 21 demo */ "[R] O painel compara os 5.570 municípios no Brasil e dentro da região, prioriza praças por produto, mostra a fonte e a limitação de cada número no botão '?', exporta a tabela em CSV e abre em qualquer computador, sem internet. Na demo, primeiro o IPM (cerca de 3:45): trocar Veículos Leves por Pesados/Agro e comparar o Top 10; mudar a base de comparação para Regional; selecionar um município. Depois a Visão de Mercado (cerca de 2:30): filtrar uma UF e ver a penetração no mapa; mostrar os cards do Santander e dos concorrentes; abrir a evasão por segmento (mercado total). → Para fechar.",
+  /* 21 fecho */ "[R] Próximos passos do PI V: comparar potencial com realizado quando houver dado interno, refinar os indicadores com a área de negócio e avaliar modelos preditivos conforme a qualidade dos dados. O mercado cresceu 34% e o Santander 17%: agora sabemos onde crescer. → Para encerrar.",
+  /* 22 obrigado */ "Obrigado pela atenção. Somos [apresentar a equipe]. Ficamos à disposição para perguntas."
 ];
 </script>
 <style>
@@ -136,6 +138,14 @@ body.overview .frame.slide:hover{box-shadow:0 0 0 12px var(--acc)}
 #f1 .cv-sub{right:72px;top:850px;font-size:86px;font-weight:300;line-height:1;color:#E8E8E8;text-align:right}
 #f1 .cv-line{right:72px;top:972px;font-size:26px;color:var(--t2);text-align:right;white-space:nowrap}
 body.overview #f1{opacity:.45}
+#f11 .logo{left:50%;top:90px;width:520px;transform:translateX(-50%)}
+#f11 .ty-brand{left:0;right:0;top:215px;font-size:44px;font-weight:300;color:#E8E8E8;text-align:center;letter-spacing:.01em}
+#f11 .ty-rule{left:50%;top:340px;width:150px;height:8px;margin-left:-75px;background:var(--red)}
+#f11 .ty-title{left:0;right:0;top:370px;font-size:110px;font-weight:700;letter-spacing:-.02em;line-height:1.05;text-align:center}
+#f11 .ty-sub{left:0;right:0;top:520px;font-size:28px;color:var(--t2);text-align:center}
+#f11 .ty-team{left:160px;right:160px;top:640px;text-align:center}
+#f11 .ty-names{display:grid;grid-template-columns:repeat(3,340px);justify-content:center;gap:18px 26px;margin-top:22px}#f11 .ty-names p{text-align:center}
+#f11 .ty-names p{margin:0;font-size:32px;font-weight:500;background:var(--card);border-radius:14px;padding:14px 26px}
 
 /* ---------- Q2 ---------- */
 .flow{display:flex;align-items:flex-start;justify-content:space-between;margin-top:34px}
@@ -194,7 +204,7 @@ body.overview #f1{opacity:.45}
 .pd .tag{display:inline-block;min-width:0}
 .pd h4{font-size:36px;font-weight:700;line-height:1.1}
 .pd p{font-size:24px;color:var(--t2);line-height:1.25;align-self:end}
-.pd .num{font-size:58px;font-weight:700;line-height:1}
+.pd .num{font-size:58px;font-weight:700;line-height:1}.pd .num:has(.num-sub){position:relative;top:-11px}.pd .num .num-sub{position:absolute;left:50%;transform:translateX(-50%);top:calc(100% + 4px);font-size:18px;line-height:1;font-weight:400;color:var(--t2);white-space:nowrap}.vs-cy{color:var(--cy-t)}
 .pd .lg{grid-column:3 / 5;font-size:24px;color:var(--t2);line-height:1.25;justify-self:start}
 .row3.ev{display:grid;grid-template-columns:270px 1fr;column-gap:30px}
 .ev .tag{display:inline-block;min-width:0}
@@ -282,7 +292,7 @@ body.overview #f1{opacity:.45}
 /* ---------- Q6 ---------- */
 .ganhos li{list-style:none;display:flex;gap:16px;align-items:flex-start;font-size:28px;line-height:1.25;margin-top:20px}
 .ganhos li i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--cy);color:#0B2730;font-style:normal;font-weight:800;font-size:24px;display:flex;align-items:center;justify-content:center;margin-top:-1px}
-.demos{display:flex;gap:30px;margin-top:16px}
+.demos{display:flex;gap:30px;margin-top:16px}.ganhos-grid{display:grid;grid-template-columns:repeat(2,1fr);column-gap:30px;margin-top:2px}.ganhos-grid li{margin-top:12px;font-size:23px}#z-demo a.demo{height:96px}#z-demo a.demo b{font-size:26px}#z-demo a.demo span{font-size:21px}#z-demo .n1{font-size:21px}#z-fecho .gk{font-size:28px}.ganhos-grid li i{width:32px;height:32px;font-size:20px}.resp{box-shadow:inset 0 0 0 3px var(--cy)}.rq{display:grid;grid-template-columns:repeat(3,1fr);column-gap:40px;margin-top:18px}.ri{border-left:4px solid rgba(255,255,255,.18);padding-left:24px}.rh{display:flex;align-items:center;gap:14px}.rh p{font-size:29px;font-weight:700;line-height:1.15}.rb{font-size:26px;line-height:1.32;margin-top:16px;color:#EDEDED}.rb b{font-weight:700}.tag.t-s{border-color:var(--red)}.tag.t-c{border-color:var(--cy)}#z-fecho{display:flex;flex-direction:column;justify-content:center}#z-fecho .gk{font-size:34px}#z-fecho h4{font-size:26px}#z-fecho p{font-size:28px;margin-top:10px}#z-fecho .cols{flex-direction:column;gap:14px;margin-top:30px}#z-fecho .cols>div{flex:none}
 .demos .col{flex:1}
 a.demo{display:flex;align-items:center;justify-content:space-between;height:112px;padding:0 26px;border-radius:18px;text-decoration:none;color:#fff;transition:transform .2s, filter .2s}
 a.demo:hover{transform:translateY(-3px);filter:brightness(1.1)}
@@ -605,7 +615,7 @@ a.demo.primary.mercado{background:var(--red);color:#fff;box-shadow:0 0 0 4px rgb
       <div class="c2"><span class="chip m">MERCADO TOTAL</span></div>
       <div></div>
       <p class="c0">65,7% da carteira Santander</p>
-      <div class="c1 num vs-s" id="pd-num">−0,7%</div>
+      <div class="c1 num vs-s" id="pd-num">−0,7%<span class="num-sub">participação de mercado</span></div>
       <div class="c2 num vs-m">+26%</div>
     </div>
 
@@ -618,7 +628,7 @@ a.demo.primary.mercado{background:var(--red);color:#fff;box-shadow:0 0 0 4px rgb
       <div class="c2"><span class="chip m">MERCADO TOTAL</span></div>
       <div></div>
       <p class="c0">cotas do Santander dobraram</p>
-      <div class="c1 num vs-s">+105,9%</div>
+      <div class="c1 num vs-cy">+105,9%</div>
       <div class="c2 num vs-m">+94,2%</div>
     </div>
 
@@ -648,10 +658,10 @@ a.demo.primary.mercado{background:var(--red);color:#fff;box-shadow:0 0 0 4px rgb
     <div class="abs card zoomable" id="z-esp-seg" style="left:80px;top:274px;width:870px;height:732px">
       <div class="lbl">1 · Por segmento<span class="lbs">barras: peso do segmento nas cotas ativas</span></div>
       <div class="pbh"><div></div><div class="bars"><span class="chip m">MERCADO TOTAL</span><span class="chip s">SANTANDER</span></div><div class="ps">fatia do<br>Santander</div></div>
-        <div class="pb2"><div class="k">Automóveis</div><div class="bars"><div class="b"><i class="m" style="width:193px"></i><span class="vs-m">41,9%</span></div><div class="b"><i class="s" style="width:302px"></i><span class="vs-s">65,7%</span></div></div><div class="ps">5,0%</div></div>
-        <div class="pb2 hi"><div class="k">Motocicletas</div><div class="bars"><div class="b"><i class="m" style="width:116px"></i><span class="vs-m">25,3%</span></div><div class="b"><i class="s" style="width:10px"></i><span class="vs-s">2,3%</span></div></div><div class="ps">0,3%</div></div>
-        <div class="pb2"><div class="k">Imóveis</div><div class="bars"><div class="b"><i class="m" style="width:102px"></i><span class="vs-m">22,2%</span></div><div class="b"><i class="s" style="width:129px"></i><span class="vs-s">28,1%</span></div></div><div class="ps">4,0%</div></div>
-        <div class="pb2 hi"><div class="k">Pesados e Máquinas</div><div class="bars"><div class="b"><i class="m" style="width:33px"></i><span class="vs-m">7,2%</span></div><div class="b"><i class="s" style="width:15px"></i><span class="vs-s">3,2%</span></div></div><div class="ps">1,4%</div></div>
+        <div class="pb2 hi"><div class="k">Automóveis</div><div class="bars"><div class="b"><i class="m" style="width:193px"></i><span class="vs-m">41,9%</span></div><div class="b"><i class="s" style="width:302px"></i><span class="vs-s">65,7%</span></div></div><div class="ps">5,0%</div></div>
+        <div class="pb2"><div class="k">Motocicletas</div><div class="bars"><div class="b"><i class="m" style="width:116px"></i><span class="vs-m">25,3%</span></div><div class="b"><i class="s" style="width:10px"></i><span class="vs-s">2,3%</span></div></div><div class="ps">0,3%</div></div>
+        <div class="pb2 hi"><div class="k">Imóveis</div><div class="bars"><div class="b"><i class="m" style="width:102px"></i><span class="vs-m">22,2%</span></div><div class="b"><i class="s" style="width:129px"></i><span class="vs-s">28,1%</span></div></div><div class="ps">4,0%</div></div>
+        <div class="pb2"><div class="k">Pesados e Máquinas</div><div class="bars"><div class="b"><i class="m" style="width:33px"></i><span class="vs-m">7,2%</span></div><div class="b"><i class="s" style="width:15px"></i><span class="vs-s">3,2%</span></div></div><div class="ps">1,4%</div></div>
         <div class="pb2"><div class="k">Outros Bens Móveis</div><div class="bars"><div class="b"><i class="m" style="width:11px"></i><span class="vs-m">2,3%</span></div><div class="b"><i class="s" style="width:4px"></i><span class="vs-s">0,7%</span></div></div><div class="ps">1,0%</div></div>
         <div class="pb2"><div class="k">Serviços</div><div class="bars"><div class="b"><i class="m" style="width:5px"></i><span class="vs-m">1,0%</span></div><div class="b"><i class="s" style="width:0px"></i><span class="vs-s">0,0%</span></div></div><div class="ps">0,0%</div></div>
       <div class="esp-note">Fatia = cotas do Santander ÷ cotas do segmento. No total: 3,15%.</div>
@@ -772,9 +782,23 @@ a.demo.primary.mercado{background:var(--red);color:#fff;box-shadow:0 0 0 4px rgb
     <div class="abs eyebrow" style="left:60px;top:56px">Resultado · demonstração</div>
     <h2 class="abs title" style="left:60px;top:96px;width:1800px;font-size:56px">O painel já responde. Veja o que ele faz <span style="color:var(--cy-t)">pelo Santander</span>.</h2>
 
-    <div class="abs card zoomable" id="z-ganhos" style="left:60px;top:200px;width:660px;height:470px">
-      <div class="lbl" style="color:var(--cy-t)">O que o Santander ganha</div>
-      <ul class="ganhos">
+    <div class="abs card zoomable resp" id="z-resp" style="left:60px;top:190px;width:1800px;height:296px">
+      <div class="lbl" style="color:#fff">As 3 perguntas, respondidas</div>
+      <div class="rq">
+        <div class="ri"><div class="rh"><span class="tag t-s">PERDE</span><p>Onde o Santander perde espaço?</p></div>
+          <div class="rb"><b class="vs-s">Automóveis</b>: 65,7% da carteira. Cotas <b class="vs-s">−0,7%</b> contra <b>+26%</b> do mercado; participação de 6,3% para 5,0%.</div></div>
+        <div class="ri"><div class="rh"><span class="tag t-c">GANHA</span><p>Onde ele já ganha?</p></div>
+          <div class="rb"><b class="vs-cy">Imóveis</b>: cotas <b class="vs-cy">+105,9%</b> contra <b>+94,2%</b> do mercado; participação de 3,7% para 4,0%. Atenção à evasão.</div></div>
+        <div class="ri"><div class="rh"><span class="tag t-c">ESPAÇO</span><p>Onde há espaço para crescer?</p></div>
+          <div class="rb"><b class="vs-cy">197 praças</b> no Top 100 dos três produtos; <b class="vs-cy">39</b> servem aos três. Motos, Nordeste e Sul abaixo do peso.</div></div>
+      </div>
+    </div>
+
+    <div class="abs card zoomable" id="z-demo" style="left:60px;top:510px;width:1000px;height:496px">
+      <div class="lbl" style="color:#fff">Demonstração ao vivo</div>
+      <div class="demos" id="demos"></div>
+      <div class="lbl" style="color:var(--cy-t);margin-top:26px">O que o Santander ganha</div>
+      <ul class="ganhos ganhos-grid">
         <li><i>✓</i><span>Comparar 5.570 municípios, no Brasil e na região</span></li>
         <li><i>✓</i><span>Priorizar praças por produto</span></li>
         <li><i>✓</i><span>Ver fonte e limitação de cada número</span></li>
@@ -783,24 +807,22 @@ a.demo.primary.mercado{background:var(--red);color:#fff;box-shadow:0 0 0 4px rgb
       </ul>
     </div>
 
-    <div class="abs card zoomable" id="z-demo" style="left:750px;top:200px;width:1110px;height:470px">
-      <div class="lbl" style="color:#fff">Demonstração ao vivo</div>
-      <div class="demos" id="demos"></div>
-    </div>
-
-    <div class="abs card" style="left:60px;top:694px;width:500px;height:312px">
-      <div class="lbl" style="color:#fff">Plano B · se a demo falhar</div>
-      <div class="thumbs" id="thumbs"></div>
-    </div>
-
-    <div class="abs card zoomable fecho" id="z-fecho" style="left:590px;top:694px;width:1270px;height:312px">
+    <div class="abs card zoomable fecho" id="z-fecho" style="left:1090px;top:510px;width:770px;height:496px">
       <div class="gk">Mercado +34%, Santander +17%. <em>Agora sabemos onde crescer.</em></div>
       <div class="cols">
-        <div><h4>Limites</h4><p>Mede potencial, não venda</p><p>Brasília e Osasco: crédito inflado por sedes</p><p>Dados públicos com defasagem</p></div>
         <div><h4>Próximos passos</h4><p>Potencial × realizado, com dado interno</p><p>Refinar indicadores com o negócio</p><p>Avaliar modelos preditivos</p></div>
-        <div><h4>Equipe</h4><div id="team" style="columns:2;column-gap:16px"></div></div>
       </div>
     </div>
+  </section>
+
+  <section class="frame slide sec-r" id="f11" aria-label="Encerramento: obrigado">
+    <div class="badge">12</div>
+    <img class="abs logo" id="f11-logo" alt="Santander Consórcios">
+    <div class="abs ty-brand">Consórcio</div>
+    <div class="abs ty-rule"></div>
+    <h2 class="abs ty-title">Obrigado pela <span style="color:var(--red-t)">atenção</span>.</h2>
+    <div class="abs ty-sub">Motor de Inteligência · Consórcios · Projeto Integrador V · FATEC Ipiranga</div>
+    <div class="abs ty-team"><div class="lbl" style="color:var(--t2)">Equipe</div><div id="team" class="ty-names"></div></div>
   </section>
 
  </div>
@@ -862,7 +884,8 @@ const FR = {
   f7:{x:4700,  y:1290, k:0.42, r:-1}, /* ranking Pesados/Agro */
   f8:{x:5600,  y:1270, k:0.42, r:1.5}, /* ranking Imóveis */
   f9:{x:1210*C,y:545*C, k:0.90, r:2},
-  f10:{x:1630*C,y:290*C, k:1.05, r:4}
+  f10:{x:1630*C,y:290*C, k:1.05, r:4},
+  f11:{x:7650,  y:2330, k:0.26, r:-3}   /* encerramento: obrigado + equipe */
 };
 /* sec: d = diagnóstico, p = potencial, r = demonstração · star: S/T/A/R · q: quadro */
 const STEPS = [
@@ -878,6 +901,7 @@ const STEPS = [
   {f:'f3b', q:4, sec:'d', star:'S', leg:1, name:'Onde há espaço'},
   {f:'f3b', q:4, sec:'d', star:'S', leg:1, el:'z-esp-seg', name:'Espaço por segmento'},
   {f:'f3b', q:4, sec:'d', star:'S', leg:1, el:'z-esp-reg', name:'Espaço por região e RJ'},
+  {f:'f4', q:5, sec:'p', star:'T', name:'Novo tópico: o potencial'},
   {f:'f4', q:5, sec:'p', star:'T', el:'z-tarefa', whole:1, name:'Novo tópico: a tarefa'},
   {f:'f4', q:5, sec:'p', star:'A', el:'z-ipm',    name:'O que é o IPM'},
   {f:'f4', q:5, sec:'p', star:'A', el:'z-conf',   name:'Como o IPM foi construído'},
@@ -890,9 +914,10 @@ const STEPS = [
   {f:'f9', q:10, sec:'p', star:'R', el:'z-c1', name:'Praças multiproduto'},
   {f:'f9', q:10, sec:'p', star:'R', el:'z-c2', name:'Quantas praças atacar'},
   {f:'f10', q:11, sec:'r', star:'R', name:'Demonstração'},
-  {f:'f10', q:11, sec:'r', star:'R', el:'z-ganhos', name:'O que o Santander ganha'},
-  {f:'f10', q:11, sec:'r', star:'R', el:'z-demo',   name:'Demo ao vivo'},
-  {f:'f10', q:11, sec:'r', star:'R', el:'z-fecho',  name:'Limites, próximos passos e equipe'}
+  {f:'f10', q:11, sec:'r', star:'R', el:'z-resp',   name:'As 3 perguntas, respondidas'},
+  {f:'f10', q:11, sec:'r', star:'R', el:'z-demo',   name:'Demo ao vivo e o que o Santander ganha'},
+  {f:'f10', q:11, sec:'r', star:'R', el:'z-fecho',  name:'Limites, próximos passos e equipe'},
+  {f:'f11', q:12, name:'Obrigado pela atenção'}
 ];
 const T_STEP = STEPS.findIndex(s=>s.star==='T');
 const FRAME_FIRST = {}; STEPS.forEach((s,i)=>{ if(FRAME_FIRST[s.q]===undefined) FRAME_FIRST[s.q]=i; });
@@ -906,7 +931,8 @@ for (const id in FR){
   e.style.transform = 'rotate('+p.r+'deg) scale('+p.k+')';
 }
 const esc = s => String(s).replace(/[<>&]/g,'');
-document.getElementById('team').innerHTML = INTEGRANTES.map(n=>'<p style="margin:0 0 10px">'+esc(n)+'</p>').join('');
+document.getElementById('team').innerHTML = INTEGRANTES.map(n=>'<p>'+esc(n)+'</p>').join('');
+document.getElementById('f11-logo').src = document.querySelector('#f1 .logo').src;
 const HREF = {ipm: DEMO_IPM, mercado: DEMO_MERCADO};
 const ordem = ORDEM_DEMO.filter(k=>DEMOS[k]);
 document.getElementById('demos').innerHTML = ordem.map((k,i)=>{
@@ -914,16 +940,16 @@ document.getElementById('demos').innerHTML = ordem.map((k,i)=>{
   return '<div class="col"><div class="n1">'+(i+1)+'º · '+(i===0?'COMEÇAMOS POR AQUI':'DEPOIS')+'</div>'+
     '<a class="demo '+(i===0?'primary':'secondary')+' '+k+'" href="'+esc(HREF[k])+'" target="_blank" rel="noopener">'+
     '<div><b>'+d.titulo+'</b><span>'+d.sub+'</span></div><div class="go">↗</div></a>'+
-    '<ol>'+d.roteiro.map(r=>'<li>'+r+'</li>').join('')+'</ol></div>';
+    '</div>';
 }).join('');
-document.getElementById('thumbs').innerHTML = ordem.map(k=>{
+if (document.getElementById('thumbs')) document.getElementById('thumbs').innerHTML = ordem.map(k=>{
   const tpl = document.getElementById('shot-'+k).innerHTML;
   return '<div class="thumb" data-k="'+k+'"><div class="im">'+tpl+'</div><span>'+DEMOS[k].titulo.replace(' (IPM)','')+'</span></div>';
 }).join('');
 
 /* ---- trilha: vermelha no diagnóstico, ciano a partir do novo tópico ---- */
 (function(){
-  const ids = ['f2','f3','f3b','f4','f5','f6','f7','f8','f9','f10'];
+  const ids = ['f2','f3','f3b','f4','f5','f6','f7','f8','f9','f10','f11'];
   const pts = ids.map(id=>[FR[id].x, FR[id].y]);
   const seg = i => {
     const p0=pts[Math.max(0,i-1)], p1=pts[i], p2=pts[i+1], p3=pts[Math.min(pts.length-1,i+2)];
@@ -937,7 +963,7 @@ document.getElementById('thumbs').innerHTML = ordem.map(k=>{
   for (let i=0;i<TR;i++) h += '<path d="'+seg(i)+'" stroke="#EC0000" stroke-opacity=".7" '+st+'/>';
   h += '<path class="cyseg" d="'+seg(TR)+'" stroke="url(#tg)" stroke-opacity=".8" '+st+'/>';
   for (let i=TR+1;i<ids.length-1;i++) h += '<path class="cyseg" d="'+seg(i)+'" stroke="#14A9D0" stroke-opacity=".8" '+st+'/>';
-  const col = ['#EC0000','#EC0000','#EC0000','#14A9D0','#14A9D0','#14A9D0','#14A9D0','#14A9D0','#14A9D0','#FFFFFF'];
+  const col = ['#EC0000','#EC0000','#EC0000','#14A9D0','#14A9D0','#14A9D0','#14A9D0','#14A9D0','#14A9D0','#14A9D0','#FFFFFF'];
   h += pts.map((p,i)=>'<circle '+(i>TR?'class="cyseg" ':'')+'cx="'+p[0]+'" cy="'+p[1]+'" r="18" fill="'+col[i]+'" fill-opacity=".85"/>').join('');
   document.getElementById('trail').innerHTML = h;
 })();
@@ -953,10 +979,12 @@ function localRect(el){
 }
 /* viewport útil: desconta a barra do apresentador; em zooms de detalhe, desconta também o HUD (selo e STAR) */
 function view(detail){ const top = detail ? 64 : 0, bot = PBAR + (detail ? 76 : 0); return {top, h: VH - top - bot}; }
+/* false = os quadros não dão zoom: a câmera fica no slide inteiro e só a borda do quadro em foco acende */
+const ZOOM_DETALHE = false;
 function targetFor(step){
   const p = FR[step.f];
   let lx=960, ly=540, w=1920, h=1080, fit=1, detail=false;
-  if (step.el && !step.whole){
+  if (ZOOM_DETALHE && step.el && !step.whole){
     const r = localRect(document.getElementById(step.el)), m = 36;
     lx = r.x + r.w/2; ly = r.y + r.h/2; w = r.w + 2*m; h = r.h + 2*m; fit = .97; detail = true;
   }
@@ -1003,7 +1031,7 @@ function hud(){
   const s = STEPS[cur];
   const sec = overview ? '' : (s.sec||'');
   seal.className = sec; seal.textContent = SEAL_TXT[sec] || '';
-  hudleg.classList.toggle('on', !overview && !!s.leg && !!s.el);
+  hudleg.classList.toggle('on', ZOOM_DETALHE && !overview && !!s.leg && !!s.el);
   star.classList.toggle('on', !overview && !!s.star);
   star.querySelectorAll('.m').forEach(m=>m.classList.toggle('cur', m.dataset.k===s.star));
   star.style.bottom = (PBAR + 16) + 'px';

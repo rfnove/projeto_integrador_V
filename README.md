@@ -16,7 +16,7 @@ O IPCM é um score relativo de 0 a 100 que mede o potencial de consórcio de cad
 ├── dados/                 # entradas e saídas de todos os scripts
 ├── dashboard/             # dashboard HTML/JS do IPCM
 ├── apresentacoes/         # apresentações HTML (versões finais)
-├── docs/                  # metodologia (PDF/DOCX) e documentação das fontes
+├── docs/                  # metodologias, apresentação em PDF, análise descritiva e imagens
 └── requirements.txt
 ```
 
@@ -109,9 +109,12 @@ O dashboard lê `dados/ipcm_dashboard.json`. Por isso precisa de um servidor loc
 
 | Arquivo | Descrição |
 |---|---|
-| `apresentacoes/apresentacao_motor_inteligencia.html` | Apresentação do motor de inteligência (versão final) |
+| `apresentacoes/apresentacao_motor_inteligencia.html` | Apresentação do motor de inteligência (versão final, v6) |
 | `apresentacoes/ipm.html` | Painel do Índice de Potencial de Mercado |
 | `apresentacoes/visao_de_mercado.html` | Visão de mercado (macro) |
+| `docs/apresentacao_motor_inteligencia.pdf` | Apresentação final em PDF |
+| `docs/analise_descritiva.pdf` | Análise descritiva |
+| `docs/imagens/` | Capturas de tela do dashboard |
 | `docs/ipm_metodologia_e_insights.pdf` / `.docx` | Metodologia e insights do IPM |
 | `docs/visao_de_mercado_metodologia.pdf` / `.docx` | Metodologia, variáveis e insights da visão de mercado |
 | `docs/contexto_projeto.md` | Registro de decisões, pendências e limitações do projeto (documento de trabalho) |
