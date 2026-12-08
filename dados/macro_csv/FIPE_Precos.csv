@@ -1,0 +1,35 @@
+﻿tipo,marca,modelo,ano_modelo,combustivel,codigo_fipe,ano_id,referencia,preco
+cars,Fiat,Strada 1.3 mpi Fire 8V 67cv CE,2003,Gasolina,001184-3,2003-1,outubro de 2026,22940.0
+cars,Fiat,Strada 1.3 mpi Fire 8V 67cv CS,2003,Gasolina,001183-5,2003-1,outubro de 2026,20551.0
+cars,Fiat,MOBI DRIVE 1.0 Flex 6V 5p,2017,Flex,001480-0,2017-5,outubro de 2026,38652.0
+cars,Fiat,MOBI DRIVE GSR 1.0 Flex 6V 5p,2018,Flex,001482-6,2018-5,outubro de 2026,39845.0
+cars,GM - Chevrolet,ONIX  Lollapalooza 1.0 F.Power 5p Mec.,2014,Flex,004451-2,2014-5,outubro de 2026,42742.0
+cars,GM - Chevrolet,ONIX HATCH 1.0 12V Flex 5p Mec.,32000,Flex,004519-5,32000-5,outubro de 2026,97244.0
+cars,Hyundai,HB20 1 Million 1.6 Flex 16V Aut.,2019,Flex,015158-0,2019-5,outubro de 2026,68081.0
+cars,Hyundai,HB20 5 Anos 1.0 Flex 12V Mec.,2018,Flex,015147-5,2018-5,outubro de 2026,50628.0
+cars,VW - VolksWagen,Apolo GL 1.8,1990,Gasolina,005025-3,1990-1,outubro de 2026,6652.0
+cars,VW - VolksWagen,Apolo GLS/ Vip 1.8,1990,Gasolina,005026-1,1990-1,outubro de 2026,7247.0
+cars,VW - VolksWagen,T-Cross 1.0 TSI Flex 12V 5p Mec.,2020,Flex,005511-5,2020-5,outubro de 2026,86695.0
+cars,VW - VolksWagen,T-Cross 200 TSI 1.0  Flex 12V 5p Aut.,32000,Flex,005510-7,32000-5,outubro de 2026,148251.0
+cars,Toyota,Corolla ALTIS/A.Premiu. 2.0 Flex 16V Aut,32000,Flex,002112-1,32000-5,outubro de 2026,203401.0
+cars,Toyota,Corolla Altis 1.8 16V Aut. (Híbrido),2020,Híbrido,002182-2,2020-6,outubro de 2026,119077.0
+cars,Jeep,COMPASS Black Hurricane 2.0 4x4 TB Aut.,32000,Gasolina,017096-8,32000-1,outubro de 2026,270010.0
+cars,Jeep,COMPASS Blackhawk Hurricane 2.0 4x4 TB Aut.,32000,Flex,017106-9,32000-5,outubro de 2026,271957.0
+cars,Renault,KWID E-Tech Techno,32000,Elétrico,025339-1,32000-4,outubro de 2026,100704.0
+cars,Renault,KWID Evolution 1.0 12V 5p Mec.,32000,Flex,025342-1,32000-5,outubro de 2026,76783.0
+cars,Honda,HR-V Advance 1.5  Flex TB 16V 5p Aut.,32000,Flex,014111-9,32000-5,outubro de 2026,203170.0
+cars,Honda,HR-V EX 1.5 Flex Sensing 16V 5p Aut.,32000,Flex,014109-7,32000-5,outubro de 2026,166355.0
+motorcycles,HONDA,CG 160 CARGO Flex,32000,Flex,811142-1,32000-5,outubro de 2026,21389.0
+motorcycles,HONDA,CG 160 FAN ESDi FLEXONE,2016,Flex,811134-0,2016-5,outubro de 2026,12637.0
+motorcycles,HONDA,BIZ 110i,2016,Gasolina,811138-3,2016-1,outubro de 2026,11302.0
+motorcycles,HONDA,BIZ 125 ES/ 125 ES FLEX,32000,Gasolina,811080-8,32000-1,outubro de 2026,16711.0
+motorcycles,YAMAHA,FAZER 600/ FZ6 S,2005,Gasolina,827051-1,2005-1,outubro de 2026,16609.0
+motorcycles,YAMAHA,FZ15 150 FAZER CONNECTED DEADPOOL,32000,Flex,827149-6,32000-5,outubro de 2026,24624.0
+motorcycles,HONDA,PCX 150 SPORT,2018,Gasolina,811148-0,2018-1,outubro de 2026,13300.0
+motorcycles,HONDA,PCX 150/DLX,2013,Gasolina,811116-2,2013-1,outubro de 2026,10749.0
+trucks,VOLKSWAGEN,10-160 E Delivery 2p (diesel)(E5),2013,Diesel,515150-3,2013-3,outubro de 2026,200102.0
+trucks,VOLKSWAGEN,10-160 E Delivery Plus 6x2 (diesel)(E5),2015,Diesel,515158-9,2015-3,outubro de 2026,212753.0
+trucks,MERCEDES-BENZ,Accelo 1016 2p (diesel) (E5),2011,Diesel,509279-5,2011-3,outubro de 2026,184833.0
+trucks,MERCEDES-BENZ,Accelo 1017 4x2 2p (diesel) (E6),32000,Diesel,509335-0,32000-3,outubro de 2026,415630.0
+trucks,IVECO,DAILY CHAS. 70C16HD CD MASSIMO 4p (dies),2011,Diesel,506073-7,2011-3,outubro de 2026,114466.0
+trucks,IVECO,DAILY CHASSI  59.12/ 60.12 2p  (diesel),2002,Diesel,506017-6,2002-3,outubro de 2026,33148.0

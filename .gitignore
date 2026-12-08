@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# Editores / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*
+
+# Dados brutos grandes (recriados pelos scripts ou baixados das fontes oficiais)
+dados/cache_caged/
+dados/consorcios_bcb_zips/
+dados/complementares/atlas_brasil_bruto.xlsx
+*.7z
+BR_Municipios_*.*
+*.shp
+*.shx
+*.dbf

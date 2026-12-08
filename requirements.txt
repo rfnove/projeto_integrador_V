@@ -1,0 +1,7 @@
+requests
+pandas
+numpy
+openpyxl
+py7zr          # leitura dos microdados CAGED/RAIS (.7z)
+# Opcional — bloco "trends" de coletar_macro.py (pacote arquivado; pode falhar com HTTP 429)
+# pytrends

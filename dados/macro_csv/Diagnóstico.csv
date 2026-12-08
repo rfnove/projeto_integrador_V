@@ -1,0 +1,8 @@
+﻿bloco,descricao,situacao,abas,linhas,detalhe
+bcb,"BCB - cotas ativas (nacional, segmento, UF)",OK,"Cotas_Nacional_Mensal, Cotas_UF, BCB_Metricas_Longo",7038,
+share,BCB - market share por administradora,ERRO,,0,Não consegui baixar nenhum 'AAAAMMConsorcios.zip'. Baixe manualmente em https://www.bcb.gov.br/estabilidadefinanceira/consorciobd (Dados Consolidados) e salve na pasta 'consorcios_bcb_zips/' com o nome AAAAMMConsorcios.zip; depois rode de novo (bloco 'share').
+sgs,BCB/SGS - Selic e dólar,OK,"Selic_Dolar_Mensal, Dolar_Diario",4689,
+ibge,"IBGE - UF (código, população, PIB)",OK,"UF_Cadastro, UF_Pop_PIB_Anual",729,
+trends,Google Trends,OK,"Trends_Brasil, Trends_Mensal",428,
+fipe,Tabela FIPE,OK,"FIPE_Precos, FIPE_Historico",313,
+abac,ABAC - estatísticas setoriais,OK,"ABAC_Extraido, ABAC_PDFs, ABAC_Manual",19,

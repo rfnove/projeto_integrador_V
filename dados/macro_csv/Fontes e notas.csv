@@ -1,0 +1,10 @@
+﻿Notas
+"Cotas ativas: BCB, serviço OData PANORAMA_DE_CONSORCIOS (Metricas por DataBase=AAAAMM). Valores em 'mil' foram convertidos para unidades (coluna valor_unidades)."
+Por UF: métricas 99-125 (somente cotas ativas por estado); o BCB não publica o cruzamento segmento x UF nesse serviço. Frequência: trimestral (mar/jun/set/dez).
+O serviço OData não traz administradora; o market share vem do arquivo AAAAMMConsorcios.zip (Segmentos_Consolidados). O endereço do ZIP não foi confirmado.
+"Selic: SGS 432 (meta, % a.a.) e 4390 (acumulada no mês, % a.m.); dólar: SGS 1 (venda, diário). Agregação mensal: média e último valor."
+IBGE por UF: população (SIDRA 6579; Censo 2022 na tabela 4714) e PIB (5938). O PIB tem defasagem de 2-3 anos; o painel traz colunas '_ffill'.
+Google Trends: índice relativo (0-100) por requisição; os 3 termos foram pedidos juntos (mesma escala). Não é volume de buscas. O último mês pode estar incompleto.
+FIPE: preços de uma CESTA de modelos (não o catálogo inteiro) e histórico por código FIPE; a API gratuita limita requisições diárias.
+ABAC: sem API/planilha pública; indicadores extraídos por heurística de páginas públicas. CONFERIR com o trecho e a URL antes de usar.
+Dados de períodos diferentes: cada série tem seu último mês publicado; veja 'Diagnóstico'.
